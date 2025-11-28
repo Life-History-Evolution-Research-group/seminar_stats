@@ -94,7 +94,6 @@ ggplot(data = d_ind, aes(x = year_num, y = ind_host)) +
 
 
 # Q3: How many meeting per year?
-# [add your code]
 
 d_host %>% 
   drop_na(host, date, topic) %>% 
