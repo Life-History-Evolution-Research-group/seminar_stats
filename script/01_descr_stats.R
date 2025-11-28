@@ -74,7 +74,7 @@ lapply(d_seminar, head)
 d_host <- lapply(d_seminar, function(X) select(X, year, date, host, topic)) %>% data.table::rbindlist()
 head(d_host)
 
-X <- "Natalie" # fill in person you are interested in
+X <- "Arthur" # fill in person you are interested in
 
 d_host$ind_host <- grepl(tolower(X), tolower(d_host$host)) # returns TRUE for rows where X was host
 d_ind <- aggregate(ind_host ~ year, d_host, sum) # TRUE = 1, FALSE = 0
@@ -91,6 +91,26 @@ ggplot(data = d_ind, aes(x = year_num, y = ind_host)) +
 
 # Q2: How often did everyone host the Cinxia meeting?
 # [add your code]
+
+
+# Q3: How many meeting per year?
+# [add your code]
+
+d_host %>% 
+  drop_na(host, date, topic) %>% 
+  mutate(
+    date = tolower(date), 
+    year_num = gsub("(\\d{4})\\d{4}", "\\1", year) %>% as.integer()
+  ) %>% 
+  filter(str_detect(date, "holiday", negate = T)) %>% 
+  group_by(year_num) %>% 
+  summarise(n = n()) %>% 
+  ungroup() %>% 
+  ggplot(aes(x = year_num, y = n)) +
+  geom_col(fill = "#ff7200", color = "grey20") +
+  labs(y = "# Cinxia meetings per year") +
+  theme(axis.text = element_text(size = 14), axis.title.x = element_blank(), axis.title.y = element_text(size = 18))
+
 
 
 # Q3: ...?
